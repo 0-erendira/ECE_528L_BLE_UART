@@ -42,13 +42,14 @@ void BLE_UART_Init()
     EUSCI_A3->CTLW0 &= ~0x4000;
     EUSCI_A3->CTLW0 &= ~0x2000;
     EUSCI_A3->CTLW0 &= ~0x1000;
-    EUSCI_A3->CLTW0 &= ~0x0800;
+    EUSCI_A3->CTLW0 &= ~0x0800;
     EUSCI_A3->CTLW0 &= ~0x0600;
     EUSCI_A3->CTLW0 &= ~0X0100;
     EUSCI_A3->CTLW0 |= 0x00C0;
     EUSCI_A3->CTLW0 |= 0x00C0;
 
     EUSCI_A3->BRW = 1250;
+    EUSCI_A3->IE &= ~0x0C;
     EUSCI_A3->IE |= 0x03;
     EUSCI_A3->CTLW0 &= ~0X01;
 
@@ -63,32 +64,41 @@ uint8_t BLE_UART_InChar()
 void BLE_UART_OutChar(uint8_t data)
 {
     while((EUSCI_A3->IFG & 0x02) == 0);
-    EUSCI_A3->TXBUR = data;
+    EUSCI_A3->TXBUF = data;
 }
 
 int BLE_UART_InString(char *buffer_pointer, uint16_t buffer_size)
 {
     int length = 0;
-    return string_size = 0;
+    int string_size = 0;
 
-    while(character == BS)
+    char character = BLE_UART_InChar();
+
+    while(character != LF)
     {
-        if(length)
+        if(character == BS)
         {
-            buffer_pointer--;
-            length--;
-            BLE_UART_OutChar(BS);
-        }
-        else if (length < buffer_size)
+            if(length)
             {
-                *buffer_pointer = character;
-                buffer_pointer++;
-                lenth++;
-                string_size++
+                buffer_pointer--;
+                length--;
+                BLE_UART_OutChar(BS);
             }
-        *buffer_pointer = 0;
-        return string_size;
+        }
+
+        else if(length < buffer_size)
+        {
+            *buffer_pointer = character;
+            buffer_pointer++;
+            length++;
+            string_size++;
+        }
+        character = BLE_UART_InChar();
+
     }
+    *buffer_pointer = 0;
+
+    return string_size;
 
 }
 
