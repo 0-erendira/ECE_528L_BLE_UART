@@ -38,7 +38,7 @@ GAP stands for Generic Access Profile. Its purpose is to define how BLE devices 
 
 
 
-The difference between Peripheral and Central devices is based on their roles. Peripheral devices advertise their presence and accept connection requests from Central devices. Central devices scan for nearby Peripheral devices and initiate connections.
+Peripheral devices advertise their presence and accept connection requests from Central devices. Central devices scan for nearby Peripheral devices and initiate connections.
 
 
 
@@ -98,7 +98,7 @@ A UUID, or Universally Unique Identifier, is used in BLE to identify objects suc
 
 
 
-\## 6. What bit from which register determines if UART data is received or transmitted MSB or LSB first?
+\## 6. What bit from which register determines if the UART data is received or transmitted MSB or LSB first?
 
 
 
@@ -106,7 +106,7 @@ Bit 13, called the UCMSB bit, in the EUSCI\_A3 Control Word 0 register determine
 
 
 
-When UCMSB is `1`, data is transmitted and received MSB-first. When UCMSB is `0`, data is transmitted and received LSB-first.
+When UCMSB is 1, data is transmitted and received MSB-first. When UCMSB is 0, data is transmitted and received LSB-first.
 
 
 
@@ -118,17 +118,17 @@ When UCMSB is `1`, data is transmitted and received MSB-first. When UCMSB is `0`
 
 |---|---|---|---|
 
-| P2.2 | `PM\_UCA1RXD / PM\_UCA1SOMI` | UART RXD — Receive data | SPI slave-out/master-in |
+| P2.2 | PM\_UCA1RXD / PM\_UCA1SOMI | UART RXD — Receive data | SPI slave-out/master-in |
 
-| P2.3 | `PM\_UCA1TXD / PM\_UCA1SIMO` | UART TXD — Transmit data | SPI slave-in/master-out |
+| P2.3 | PM\_UCA1TXD / PM\_UCA1SIMO | UART TXD — Transmit data | SPI slave-in/master-out |
 
-| P3.2 | `PM\_UCA2RXD / PM\_UCA2SOMI` | UART RXD — Receive data | SPI slave-out/master-in |
+| P3.2 | PM\_UCA2RXD / PM\_UCA2SOMI | UART RXD — Receive data | SPI slave-out/master-in |
 
-| P3.3 | `PM\_UCA2TXD / PM\_UCA2SIMO` | UART TXD — Transmit data | SPI slave-in/master-out |
+| P3.3 | PM\_UCA2TXD / PM\_UCA2SIMO | UART TXD — Transmit data | SPI slave-in/master-out |
 
 
 
-\## 8. Write a void function named `P2\_2\_and\_P2\_3\_Init`
+\## 8. Write a void function named P2\_2\_and\_P2\_3\_Init
 
 
 
