@@ -81,4 +81,53 @@ void P2_2_and_P2_3_Init(void)
     P2->SEL0 |= 0x0C;
     P2->SEL1 &= ~0x0C;
 }
+```
+
+## UART Waveform Captures
+
+### 0x55
+
+#### Capture 1
+
+![0x55 UART waveform capture 1](images/0x55_1.jpeg)
+
+#### Capture 2
+
+![0x55 UART waveform capture 2](images/0x55_2.jpeg)
+
+---
+
+### 0xFF
+
+#### Capture 1
+
+![0xFF UART waveform capture 1](images/0xFF_1.jpeg)
+
+#### Capture 2
+
+![0xFF UART waveform capture 2](images/0xFF_2.jpeg)
+
+---
+
+### 0xAA
+
+#### Capture 1
+
+![0xAA UART waveform capture 1](images/0xAA_1.jpeg)
+
+#### Capture 2
+
+![0xAA UART waveform capture 2](images/0xAA_2.jpeg)
+
+---
+
+### 0x00
+
+#### Capture 1
+
+![0x00 UART waveform capture 1](images/0x00_1.jpeg)
+
+#### Capture 2
+
+![0x00 UART waveform capture 2](images/0x00_2.jpeg)
 
